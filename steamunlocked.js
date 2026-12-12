@@ -114,7 +114,7 @@ if (document.querySelector('#main-content')){
         'max-width':'365px', 'height':'100vh'});
     
     document.querySelector('#main-content').addEventListener('mouseover',(event)=>{
-        target = document.querySelector('.cover-item:hover');
+        target = document.querySelector('.cover-item:hover') || document.querySelector('.su-cat__card:hover');
         clearTimeout(timer);
         if (target){
             clearTimeout(timer);
