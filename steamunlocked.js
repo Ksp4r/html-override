@@ -98,7 +98,8 @@ if (mode == 'download'){
         b.price.textContent = appData['price_overview']['final_formatted'];
     }
     container.append(a, b);
-} else {
+}
+if (document.querySelector('#main-content')){
     //Make screenshots visible on cover-item hover
     const i1 = document.createElement('img');
     const i2 = document.createElement('img');
