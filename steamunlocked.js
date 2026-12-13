@@ -63,9 +63,15 @@ const title = encodeURIComponent(document.title.split(" Free Download")[0]);
 const container = document.createElement('div');
 const a = document.createElement('a');
 const b = document.createElement('div');
-const c = document.createElement('div');
 const u=new URL(location.href);
 var appData;
+
+const shots = document.createElement('div');
+Object.assign(shots.style, {'display':'flex', 'flex-flow':'column', 'justify-content':'center', 'position':'fixed', 'width':'390px', 'height':'100vh', 'right':'0'});
+const i1 = document.createElement('img');
+const i2 = document.createElement('img');
+const nails = document.createElement('div');
+Object.assign(nails.style, {'display':'flex', 'flex-flow':'column', 'justify-content':'flex-start', 'align-items':'center'});
 
 if (mode == 'download'){
     //download mode is single-item view with download link active.
@@ -104,18 +110,18 @@ if (mode == 'download'){
         b.desc.innerHTML = decodeURI(appData.short_description);
         b.price.style.setProperty('--initial',`"${appData['price_overview']['initial_formatted']} "`);
         b.price.textContent = appData['price_overview']['final_formatted'];
-        const nails = [];
-        for (const n of appData['screenshots']){
-            const i = document.createElement('img');
-            i.classList.add('steam-shot');
-            i.src = n['path_thumbnail'];
-            nails.push(i);
+        let imgs = [];
+        for (const n of appData.screenshots){
+            let img = document.createElement('img');
+            img.src = n['path_thumbnail'];
+            imgs.push(img);
         }
-        c.replaceChildren(...nails)
+        nails.replaceChildren(...imgs);
     }
-    Object.assign(c.style, {'display':'flex','flex-flow':'column', 'width':'100%'});
     container.append(a, b);
 }
+
+shots.append(i1, i2, nails);
 
 //show screenshots on hover
 document.body.addEventListener('mouseover', (event)=>{
@@ -125,9 +131,17 @@ document.body.addEventListener('mouseover', (event)=>{
         img = target.querySelector('.wp-post-image').src.split('Free-Download-Steam')[0];
         i1.src = `${img}crack.jpg`;
         i2.src = `${img}pc.jpg`;
-        timer = setTimeout(()=>{if (target.matches(':hover')) Object.assign(shots.style, {'display':'flex'});}, 200);
+        timer = setTimeout(()=>{
+            if (target.matches(':hover')) {
+                i1.style.display = '';
+                i2.style.display = '';
+            }
+        }, 200);
     } else {
-        timer = setTimeout(()=>{Object.assign(shots.style, {'display':'none'});}, 200);
+        timer = setTimeout(()=>{
+            i1.style.display = 'none';
+            i2.style.display = 'none';
+        }, 200);
     }
 });
 
