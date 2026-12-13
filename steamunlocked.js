@@ -122,6 +122,7 @@ if (mode == 'download'){
 }
 
 shots.append(i1, i2, nails);
+document.body.append(shots);
 
 //show screenshots on hover
 document.body.addEventListener('mouseover', (event)=>{
