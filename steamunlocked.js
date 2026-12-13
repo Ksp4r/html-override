@@ -138,14 +138,12 @@ document.body.addEventListener('mouseover', (event)=>{
         i2.src = `${img}pc.jpg`;
         timer = setTimeout(()=>{
             if (target.matches(':hover')) {
-                su_nails.style.display = '';
-                nails.style.display = 'none';
+                shots.replaceChildren(su_nails);
             }
         }, 200);
     } else {
         timer = setTimeout(()=>{
-            su_nails.style.display = 'none';
-            nails.style.display = '';
+            shots.replaceChildren(nails);
         }, 200);
     }
 });
