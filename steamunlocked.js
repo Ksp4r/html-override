@@ -13,7 +13,7 @@ const style = document.createElement('style');style.textContent = `
     border: 2px solid gray;
     padding: 5px;
     border-radius: 6px;
-    width: 230px;
+    width: 380px;
     height:fit-content;
     color: white;
     background:#1b2838;
@@ -60,6 +60,7 @@ const title = encodeURIComponent(document.title.split(" Free Download")[0]);
 const container = document.createElement('div');
 const a = document.createElement('a');
 const b = document.createElement('div');
+const c = document.createElement('div');
 const u=new URL(location.href);
 var appData;
 
@@ -100,6 +101,13 @@ if (mode == 'download'){
         b.desc.innerHTML = decodeURI(appData.short_description);
         b.price.style.setProperty('--initial',`"${appData['price_overview']['initial_formatted']} "`);
         b.price.textContent = appData['price_overview']['final_formatted'];
+        const nails = [];
+        for (const n of appData['screenshots']){
+            const i = document.createElement('img');
+            i.src = n['path_thumbnail'];
+            nails.push(i);
+        }
+        c.replaceChildren(nails)
     }
     container.append(a, b);
 }
