@@ -109,7 +109,7 @@ if (mode == 'download'){
         }
         c.replaceChildren(nails)
     }
-    container.append(a, b);
+    container.append(a, b, c);
 }
 
 //show screenshots on hover
