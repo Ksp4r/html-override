@@ -136,11 +136,7 @@ document.body.addEventListener('mouseover', (event)=>{
         img = target.querySelector('.wp-post-image').src.split('Free-Download-Steam')[0];
         i1.src = `${img}crack.jpg`;
         i2.src = `${img}pc.jpg`;
-        timer = setTimeout(()=>{
-            if (target.matches(':hover')) {
-                shots.replaceChildren(su_nails);
-            }
-        }, 200);
+        shots.replaceChildren(su_nails);
     } else {
         timer = setTimeout(()=>{
             shots.replaceChildren(nails);
