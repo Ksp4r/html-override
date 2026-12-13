@@ -28,9 +28,6 @@ const style = document.createElement('style');style.textContent = `
     content:'app ID: ';
     color: grey;
 }
-.steam-shot{
-    width:100%;
-}
 .steam-pub{
     color: grey;
 }
@@ -67,7 +64,7 @@ const u=new URL(location.href);
 var appData;
 
 const shots = document.createElement('div');
-Object.assign(shots.style, {'display':'flex', 'flex-flow':'column', 'justify-content':'center', 'position':'fixed', 'width':'390px', 'height':'100vh', 'right':'0'});
+Object.assign(shots.style, {'display':'flex', 'flex-flow':'column', 'justify-content':'center', 'position':'fixed', 'width':'390px', 'height':'calc(100vh - 20px)', 'right':'10px', 'top':'10px'});
 const i1 = document.createElement('img');
 const i2 = document.createElement('img');
 const nails = document.createElement('div');
