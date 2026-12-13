@@ -107,8 +107,9 @@ if (mode == 'download'){
             i.src = n['path_thumbnail'];
             nails.push(i);
         }
-        c.replaceChildren(nails)
+        c.replaceChildren(...nails)
     }
+    Object.assign(c.style, {'display':'flex','flex-flow':'column', 'width':'100%'});
     container.append(a, b, c);
 }
 
