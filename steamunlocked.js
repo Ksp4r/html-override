@@ -136,7 +136,11 @@ document.body.addEventListener('mouseover', (event)=>{
         img = target.querySelector('.wp-post-image').src.split('Free-Download-Steam')[0];
         i1.src = `${img}crack.jpg`;
         i2.src = `${img}pc.jpg`;
-        shots.replaceChildren(su_nails);
+        timer = setTimeout(()=>{
+            if (target && target.matches(':hover')){
+                shots.replaceChildren(su_nails);
+            }
+        }, 200);
     } else {
         timer = setTimeout(()=>{
             shots.replaceChildren(nails);
