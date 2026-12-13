@@ -64,7 +64,8 @@ const u=new URL(location.href);
 var appData;
 
 const shots = document.createElement('div');
-Object.assign(shots.style, {'display':'flex', 'flex-flow':'column', 'justify-content':'center', 'position':'fixed', 'width':'390px', 'height':'calc(100vh - 20px)', 'right':'10px', 'top':'10px'});
+Object.assign(shots.style, {'display':'flex', 'flex-flow':'column', 'justify-content':'center', 'overflow-y':'auto',
+                            'position':'fixed', 'width':'390px', 'height':'calc(100vh - 20px)', 'right':'10px', 'top':'10px'});
 
 const su_nails = document.createElement('div');
 const nails = document.createElement('div');
