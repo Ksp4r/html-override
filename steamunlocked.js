@@ -28,6 +28,9 @@ const style = document.createElement('style');style.textContent = `
     content:'app ID: ';
     color: grey;
 }
+.steam-shot{
+    width:100%;
+}
 .steam-pub{
     color: grey;
 }
@@ -83,7 +86,7 @@ if (mode == 'download'){
     b.appid.onclick = ()=>{
         window.open(`https://store.steampowered.com/app/${b.appid.textContent}/`);
     }
-    b.append(b.appid, b.image);
+    b.append(b.appid, b.image, c);
     for (const cat of ['dev','publisher','release','price','desc']){
         b[cat] = document.createElement('p');
         b.append(b[cat]);
@@ -104,13 +107,14 @@ if (mode == 'download'){
         const nails = [];
         for (const n of appData['screenshots']){
             const i = document.createElement('img');
+            i.classList.add('steam-shot');
             i.src = n['path_thumbnail'];
             nails.push(i);
         }
         c.replaceChildren(...nails)
     }
     Object.assign(c.style, {'display':'flex','flex-flow':'column', 'width':'100%'});
-    container.append(a, b, c);
+    container.append(a, b);
 }
 
 //show screenshots on hover
