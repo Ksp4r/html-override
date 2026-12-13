@@ -65,10 +65,16 @@ var appData;
 
 const shots = document.createElement('div');
 Object.assign(shots.style, {'display':'flex', 'flex-flow':'column', 'justify-content':'center', 'position':'fixed', 'width':'390px', 'height':'calc(100vh - 20px)', 'right':'10px', 'top':'10px'});
-const i1 = document.createElement('img');
-const i2 = document.createElement('img');
+
+const su_nails = document.createElement('div');
 const nails = document.createElement('div');
 Object.assign(nails.style, {'display':'flex', 'flex-flow':'column', 'justify-content':'flex-start', 'align-items':'center'});
+
+shots.append(su_nails, nails);
+
+const i1 = document.createElement('img');
+const i2 = document.createElement('img');
+su_nails.append(i1, i2)
 
 if (mode == 'download'){
     //download mode is single-item view with download link active.
@@ -131,14 +137,14 @@ document.body.addEventListener('mouseover', (event)=>{
         i2.src = `${img}pc.jpg`;
         timer = setTimeout(()=>{
             if (target.matches(':hover')) {
-                i1.style.display = '';
-                i2.style.display = '';
+                su_nails.style.display = '';
+                nails.style.display = 'none';
             }
         }, 200);
     } else {
         timer = setTimeout(()=>{
-            i1.style.display = 'none';
-            i2.style.display = 'none';
+            su_nails.style.display = 'none';
+            nails.style.display = '';
         }, 200);
     }
 });
