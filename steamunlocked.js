@@ -99,40 +99,21 @@ if (mode == 'download'){
     }
     container.append(a, b);
 }
-if (document.querySelector('#main-content')){
-    //Make screenshots visible on cover-item hover
-    const i1 = document.createElement('img');
-    const i2 = document.createElement('img');
-    const shots = document.createElement('div');
-    var timer = setTimeout(()=>{}, 100);
-    shots.append(i1, i2);
-    document.body.append(shots);
-    Object.assign(document.querySelector('#main-content').style, {'position':'relative'});
-    Object.assign(shots.style, {'display':'none', 
-        'flex-flow':'column', 'justify-content':'center', 
-        'position':'fixed', 'left':'15px', 'top':'0px',
-        'max-width':'365px', 'height':'100vh'});
-    
-    document.querySelector('#main-content').addEventListener('mouseover',(event)=>{
-        target = document.querySelector('.cover-item:hover') || document.querySelector('.su-cat__card:hover');
+
+//show screenshots on hover
+document.body.addEventListener('mouseover', (event)=>{
+    target = document.querySelector('[data-su-adult]:hover');
+    if (target){
         clearTimeout(timer);
-        if (target){
-            clearTimeout(timer);
-            img = target.querySelector('.wp-post-image').src.split('Free-Download-Steam')[0];
-            i1.src = `${img}crack.jpg`;
-            i2.src = `${img}pc.jpg`;
-            timer = setTimeout(()=>{
-                if (target.matches(':hover')){
-                    Object.assign(shots.style, {'display':'flex'});
-                }
-            }, 200);
-        } else if (event.target != shots){
-            timer = setTimeout(()=>{
-                Object.assign(shots.style, {'display':'none'});
-            }, 200);
-        }
-    }, true);
-}
+        img = target.querySelector('.wp-post-image').src.split('Free-Download-Steam')[0];
+        i1.src = `${img}crack.jpg`;
+        i2.src = `${img}pc.jpg`;
+        timer = setTimeout(()=>{if (target.matches(':hover')) Object.assign(shots.style, {'display':'flex'});}, 200);
+    } else {
+        timer = setTimeout(()=>{Object.assign(shots.style, {'display':'none'});}, 200);
+    }
+});
+
 let steamWin = false, win;
 const channel = new BroadcastChannel('kspar-steam');
 channel.onmessage = event =>{
