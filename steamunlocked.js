@@ -75,7 +75,7 @@ shots.append(su_nails, nails);
 
 const i1 = document.createElement('img');
 const i2 = document.createElement('img');
-su_nails.append(i1, i2)
+su_nails.append(i1, i2);
 
 if (mode == 'download'){
     //download mode is single-item view with download link active.
@@ -125,7 +125,7 @@ if (mode == 'download'){
     container.append(a, b);
 }
 
-shots.append(i1, i2, nails);
+shots.append(su_nails, nails);
 document.body.append(shots);
 
 //show screenshots on hover
@@ -138,12 +138,14 @@ document.body.addEventListener('mouseover', (event)=>{
         i2.src = `${img}pc.jpg`;
         timer = setTimeout(()=>{
             if (target && target.matches(':hover')){
-                shots.replaceChildren(su_nails);
+                su_nails.style.display = '';
+                nails.style.display = 'none';
             }
         }, 200);
     } else {
         timer = setTimeout(()=>{
-            shots.replaceChildren(nails);
+            su_nails.style.display = 'none';
+            nails.style.display = '';
         }, 200);
     }
 });
