@@ -80,7 +80,7 @@ su_nails.append(i1, i2);
 if (mode == 'download'){
     //download mode is single-item view with download link active.
     //Elements containing relevant data
-    const size = document.querySelector('.sg-download span').textContent;
+    const size = document.querySelector('.sg-download span')?.textContent;
     const title = document.querySelector('.sg-title').textContent;
     //Main Code
     u.searchParams.set('auto','true');
