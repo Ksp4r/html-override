@@ -65,12 +65,16 @@ var appData;
 
 if (mode == 'download'){
     //download mode is single-item view with download link active.
+    //Elements containing relevant data
+    const size = document.querySelector('.sg-download span').textContent;
+    const title = document.querySelector('.sg-title').textContent;
+    //Main Code
     u.searchParams.set('auto','true');
     Object.assign(container.style, {display:'flex', 'flex-flow':'column', gap:'3px', position:'fixed', top:'10px', left:'10px', zIndex:99999, font:'14px sans-serif'});
     document.body.append(container);
     a.classList.add('link', 'auto-link');
     a.href=u.href;
-    a.textContent = `(${document.querySelector(".su-hchip--size").textContent}) ${document.querySelector(".su-hero__title").textContent}`;
+    a.textContent = `(${size}) ${title}`;
     b.classList.add('steam-frame');
     b.image = document.createElement('img');
     b.appid = document.createElement('h3');
@@ -87,7 +91,7 @@ if (mode == 'download'){
     b.desc.classList.add('steam-desc');
     b.price.classList.add('steam-price');
     b.render = ()=>{
-        a.textContent = `(${document.querySelector(".su-hchip--size").textContent}) ${appData['name']}`;
+        a.textContent = `(size}) ${appData['name']}`;
         b.image.src = appData['capsule_imagev5'];
         b.appid.textContent = appData['steam_appid'];
         b.dev.textContent = appData['developers'].join(', ');
