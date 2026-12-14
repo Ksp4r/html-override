@@ -55,8 +55,19 @@ const style = document.createElement('style');style.textContent = `
     font-size: 1rem !important;
 }`;
 document.head.append(style);
+
+//Variables derived from page
 const mode = document.title.includes("Free Download")? "download" : "silent";
-const title = encodeURIComponent(document.title.split(" Free Download")[0]);
+const title = document.title.split(" Free Download")[0];
+const content = document.querySelector('.container.no-padding');
+function get_target(){//Get item element for preview
+    return document.querySelector('[data-su-adult]:hover')
+}
+function img_source(t){//Get item href and attempt to return screenshots
+    const base = t.querySelector('.wp-post-image').src.split('Free-Download-Steam')[0];
+    return [`${base}crack.jpg`,`${base}pc.jpg`];
+}
+//New Elements
 const container = document.createElement('div');
 const a = document.createElement('a');
 const b = document.createElement('div');
@@ -81,7 +92,6 @@ if (mode == 'download'){
     //download mode is single-item view with download link active.
     //Elements containing relevant data
     const size = document.querySelector('.sg-download span')?.textContent;
-    const title = document.querySelector('.sg-title').textContent;
     //Main Code
     u.searchParams.set('auto','true');
     Object.assign(container.style, {display:'flex', 'flex-flow':'column', gap:'3px', position:'fixed', top:'10px', left:'10px', zIndex:99999, font:'14px sans-serif'});
@@ -130,12 +140,13 @@ document.body.append(shots);
 
 //show screenshots on hover
 document.body.addEventListener('mouseover', (event)=>{
+    const target = get_target()
     target = document.querySelector('[data-su-adult]:hover');
     if (target){
         clearTimeout(timer);
-        img = target.querySelector('.wp-post-image').src.split('Free-Download-Steam')[0];
-        i1.src = `${img}crack.jpg`;
-        i2.src = `${img}pc.jpg`;
+        img = img_source(target);
+        i1.src = img[0];
+        i2.src = img[1];
         timer = setTimeout(()=>{
             if (target && target.matches(':hover')){
                 su_nails.style.display = '';
