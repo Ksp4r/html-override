@@ -77,7 +77,7 @@ Object.assign(bigpig.style, {'display':'none', 'backdrop-filter':'brightness(0.8
                              'position':'fixed', 'left':'0px', 'top':'0px', 
                              'width':'100vw', 'height':'100vh', 'padding':'auto'});
 document.body.append(bigpig);
-bigpig.popup = (url)=>{
+bigpig.popup = function(url){
     if (url){
         this.querySelector('img').src = url;
     }
@@ -99,9 +99,7 @@ Object.assign(nails.style, {'display':'flex', 'flex-flow':'column', 'justify-con
 shots.append(su_nails, nails);
 
 const i1 = document.createElement('img');
-i1.onclick = ()=>{bigpig.popup(i1.src)};
 const i2 = document.createElement('img');
-i2.onclick = ()=>{bigpig.popup(i2.src)};
 su_nails.append(i1, i2);
 
 if (mode == 'download'){
