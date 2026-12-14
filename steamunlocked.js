@@ -74,7 +74,7 @@ const b = document.createElement('div');
 const bigpig = document.createElement('div');
 bigpig.append(document.createElement('img'));
 Object.assign(bigpig.style, {'display':'none', 'backdrop-filter':'brightness(0.4)', 
-                             'position':'fixed', 'left':padding + 'px', 'top':'0px', 
+                             'position':'fixed', 'left':padding + 'px', 'top':'0px', 'z-index':1000000,
                              'width':`100vw`, 'height':'100vh', 'background-size':'contain', 'background-repeat':'no-repeat', 'background-position':'50%'});
 document.body.append(bigpig);
 bigpig.popup = function(url){
