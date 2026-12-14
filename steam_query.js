@@ -12,7 +12,7 @@ window.addEventListener('message', async(event)=>{
             return;
         }
         if (app[appid]){
-            console.log('Response found: ', app[appid]);
+            console.log('Response found: ', {type:'query-result', title:title, appData:app[appid].data});
             event.source.postMessage({type:'query-result', title:title, appData:app[appid].data}, "*");
             return;
         }
