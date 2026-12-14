@@ -99,9 +99,9 @@ Object.assign(nails.style, {'display':'flex', 'flex-flow':'column', 'justify-con
 shots.append(su_nails, nails);
 
 const i1 = document.createElement('img');
-i1.onclick = ()=>{bigpig.popup(this.src)};
+i1.onclick = ()=>{bigpig.popup(i1.src)};
 const i2 = document.createElement('img');
-i2.onclick = ()=>{bigpig.popup(this.src)};
+i2.onclick = ()=>{bigpig.popup(i2.src)};
 su_nails.append(i1, i2);
 
 if (mode == 'download'){
@@ -144,7 +144,7 @@ if (mode == 'download'){
         let imgs = [];
         for (const n of appData.screenshots){
             let img = document.createElement('img');
-            img.onclick = ()=>{
+            img.onclick = function(){
                 bigpig.popup(this.getAttribute('data-url'));
             }
             img.src = n['path_thumbnail'];
