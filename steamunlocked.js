@@ -13,7 +13,6 @@ const style = document.createElement('style');style.textContent = `
     border: 2px solid gray;
     padding: 5px;
     border-radius: 6px;
-    width: 380px;
     height:fit-content;
     color: white;
     background:#1b2838;
