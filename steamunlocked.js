@@ -73,15 +73,12 @@ const a = document.createElement('a');
 const b = document.createElement('div');
 const bigpig = document.createElement('div');
 bigpig.append(document.createElement('img'));
-Object.assign(bigpig.style, {'display':'none', 'backdrop-filter':'brightness(0.8)', 
+Object.assign(bigpig.style, {'display':'none', 'backdrop-filter':'brightness(0.4)', 
                              'position':'fixed', 'left':padding + 'px', 'top':'0px', 
-                             'width':`calc(100vw - ${padding}px * 2)`, 'height':'100vh', 'padding':'auto'});
+                             'width':`100vw`, 'height':'100vh', 'background-size':'contain', 'background-repeat':'no-repeat', 'background-position':'50%'});
 document.body.append(bigpig);
 bigpig.popup = function(url){
-    if (url){
-        this.querySelector('img').src = url;
-    }
-    this.style.display = '';
+    Object.assign(this.style, {'display':'', 'background-image':`url(${url})`});
 }
 bigpig.onclick = function(){this.style.display = 'none';}
 const u=new URL(location.href);
