@@ -144,7 +144,7 @@ if (mode == 'download'){
         let imgs = [];
         for (const n of appData.screenshots){
             let img = document.createElement('img');
-            img.onclick = (){
+            img.onclick = ()=>{
                 bigpig.popup(this.getAttribute('data-url'));
             }
             img.src = n['path_thumbnail'];
