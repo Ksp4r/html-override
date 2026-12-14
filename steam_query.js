@@ -1,7 +1,7 @@
 window.addEventListener('message', async(event)=>{
     if (event.data.type == 'kspar-query'){
         console.log(`Request "${event.data.title}" recieved, querying...`);
-        const title = event.data.title;
+        const title = encodeURIComponent(event.data.title);
         const search = await fetch(`https://store.steampowered.com/api/storesearch?cc=AU&term=${title}`);
         const appid = (await search.json()).items[0].id;
         const storepage = await fetch(`https://store.steampowered.com/api/appdetails?appids=${appid}&cc=AU`);
