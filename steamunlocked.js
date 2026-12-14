@@ -74,8 +74,8 @@ const b = document.createElement('div');
 const bigpig = document.createElement('div');
 bigpig.append(document.createElement('img'));
 Object.assign(bigpig.style, {'display':'none', 'backdrop-filter':'brightness(0.8)', 
-                             'position':'fixed', 'left':'0px', 'top':'0px', 
-                             'width':'100vw', 'height':'100vh', 'padding':'auto'});
+                             'position':'fixed', 'left':padding + 'px', 'top':'0px', 
+                             'width':`calc(100vw - ${padding}px * 2)`, 'height':'100vh', 'padding':'auto'});
 document.body.append(bigpig);
 bigpig.popup = function(url){
     if (url){
@@ -83,7 +83,7 @@ bigpig.popup = function(url){
     }
     this.style.display = '';
 }
-bigpig.onclick = ()=>{this.style.display = 'none';}
+bigpig.onclick = function(){this.style.display = 'none';}
 const u=new URL(location.href);
 var appData;
 
