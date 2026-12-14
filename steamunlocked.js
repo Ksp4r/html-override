@@ -72,7 +72,7 @@ const container = document.createElement('div');
 const a = document.createElement('a');
 const b = document.createElement('div');
 const bigpig = document.createElement('div');
-bigpig.append(document.createElement('img');
+bigpig.append(document.createElement('img'));
 Object.assign(bigpig.style, {'display':'none', 'backdrop-filter':'brightness(0.8)', 
                              'position':'fixed', 'left':'0px', 'top':'0px', 
                              'width':'100vw', 'height':'100vh', 'padding':'auto'});
