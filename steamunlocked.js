@@ -143,8 +143,7 @@ document.body.append(shots);
 
 //show screenshots on hover
 document.body.addEventListener('mouseover', (event)=>{
-    const target = get_target()
-    target = document.querySelector('[data-su-adult]:hover');
+    const target = get_target();
     if (target){
         clearTimeout(timer);
         img = img_source(target);
