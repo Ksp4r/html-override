@@ -182,7 +182,7 @@ channel.onmessage = event =>{
         channel.postMessage({type:'kspar-query',title:title});
         steamWin = true;
     }
-    else if (event.data.title == title){
+    else if (event.data.type == title){
         console.log(`Response recieved:`, event.data);
         appData = event.data.appData;
         b.render();
