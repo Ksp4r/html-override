@@ -183,6 +183,7 @@ channel.onmessage = event =>{
         steamWin = true;
     }
     else if (event.data.title == title){
+        console.log(`Response recieved:`, event.data);
         appData = event.data.appData;
         b.render();
         channel.onmessage = ()=>{};
