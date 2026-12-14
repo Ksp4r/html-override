@@ -60,6 +60,7 @@ document.head.append(style);
 const mode = document.title.includes("Free Download")? "download" : "silent";
 const title = document.title.split(" Free Download")[0];
 const content = document.querySelector('.container.no-padding');
+const padding = content?.getBoundingClientRect().x || 250;
 function get_target(){//Get item element for preview
     return document.querySelector('[data-su-adult]:hover')
 }
@@ -75,8 +76,9 @@ const u=new URL(location.href);
 var appData;
 
 const shots = document.createElement('div');
+
 Object.assign(shots.style, {'display':'flex', 'flex-flow':'column', 'overflow-y':'auto',
-                            'position':'fixed', 'width':'390px', 'height':'calc(100vh - 20px)', 'right':'10px', 'top':'10px'});
+                            'position':'fixed', 'width':padding + 'px', 'height':'calc(100vh - 20px)', 'padding':'10px', 'box-sizing':'border-box', 'right':'0px', 'top':'0px'});
 
 const su_nails = document.createElement('div');
 const nails = document.createElement('div');
@@ -94,7 +96,8 @@ if (mode == 'download'){
     const size = document.querySelector('.sg-download span')?.textContent;
     //Main Code
     u.searchParams.set('auto','true');
-    Object.assign(container.style, {display:'flex', 'flex-flow':'column', gap:'3px', position:'fixed', top:'10px', left:'10px', zIndex:99999, font:'14px sans-serif'});
+    Object.assign(container.style, {display:'flex', 'flex-flow':'column', gap:'3px', position:'fixed', zIndex:99999, font:'14px sans-serif', 
+                                   'top':'0px', 'left':'0px', 'padding':'10px', 'width':padding + 'px', 'box-sizing':'border-box'});
     document.body.append(container);
     a.classList.add('link', 'auto-link');
     a.href=u.href;
