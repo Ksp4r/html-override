@@ -1,16 +1,33 @@
+const params = new URLSearchParams({cc:'AU', json:'1', sort_by:'Relevance'});
 window.addEventListener('message', async(event)=>{
     if (event.data.type == 'kspar-query'){
         console.log(`Request "${event.data.title}" recieved, querying...`);
-        const title = encodeURIComponent(event.data.title);
-        const search = await fetch(`https://store.steampowered.com/api/storesearch?cc=AU&term=${title}`);
-        const appid = (await search.json()).items[0].id;
-        const storepage = await fetch(`https://store.steampowered.com/api/appdetails?appids=${appid}&cc=AU`);
-        const app = await storepage.json();
-        if (Object.values(app)[0]?.data == undefined){
+        //First use search/results to find a relevant appID
+        params.set('term',event.data.title);
+        const search = await fetch(`https://store.steampowered.com/search/results/?${params}`);
+        const search_results = await search.json();
+        var appid;
+        if (search_results.items.length < 1){
             console.error("Query Error: Search returned Nothing");
             console.log('Search results: ', search);
             return;
         }
+        for (const app of search_results.items){
+            if (app.name == event.data.title){
+                appid = app.logo.match(/apps\/(\d+)\//)[1];
+            }
+            if (appid){
+                break;
+            }
+        }
+        if (appid == undefined){
+            console.warn("Title match not found. Returning first result");
+            appid = search_results.items[0].logo.match(/apps\/(\d+)\//)[1];
+        }
+        //Now use appdetails to fetch actual app data
+        params.set('appids',appid);
+        const storepage = await fetch(`https://store.steampowered.com/api/appdetails?${params}`);
+        const app = await storepage.json();
         if (app[appid]){
             console.log('Response found: ', {type:'query-result', title:event.data.title, appData:app[appid].data});
             event.source.postMessage({type:'query-result', title:event.data.title, appData:app[appid].data}, "*");
@@ -20,13 +37,19 @@ window.addEventListener('message', async(event)=>{
         let found;
         for (const item of Object.values(app)){
             if (item.data.name == title){
+                console.log('Title match found. Getting app data')
                 found = item.data;
                 break;
             }
         }
-        if (found == undefined){
-            console.warn('Title Match not found, Returning first result');
-            found = Object.values(app)[0].data;
+        if (!found){
+            try{
+                found = Object.values(app)[0];
+                console.warn('App Match not found. Returning first object');
+            } catch {
+                console.error('App Match not found.');
+                return;
+            }
         }
         event.source.postMessage({type:'query-result', title:title, appData:found}, "*");
         console.log('Search result: ', search);
