@@ -1,4 +1,4 @@
-const params = new URLSearchParams({cc:'AU', json:'1', sort_by:'Relevance'});
+const params = new URLSearchParams({cc:'AU', json:'1', 'ignore_preferences':'1', sort_by:'Relevance'});
 window.addEventListener('message', async(event)=>{
     if (event.data.type == 'kspar-query'){
         console.log(`Request "${event.data.title}" recieved, querying...`);
