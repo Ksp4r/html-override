@@ -134,7 +134,7 @@ if (mode == 'download'){
         b.publisher.textContent = appData['publishers'].join(', ');
         b.release.textContent = appData['release_date']['date'];
         b.desc.innerHTML = decodeURI(appData.short_description);
-        b.price.style.setProperty('--initial',`"${appData['price_overview']['initial_formatted']} "`);
+        b.price.style.setProperty('--initial',`"${appData['price_overview']?.['initial_formatted'] || ""} "`);
         b.price.textContent = appData['price_overview']?.['final_formatted'] || "";
         let imgs = [];
         for (const n of appData.screenshots){
